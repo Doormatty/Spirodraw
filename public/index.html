@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>App menu</title>
+    <link rel="icon" href="spirograph/mark.svg" type="image/svg+xml">
+    <style>
+      @font-face {
+        font-family: "DM Sans";
+        src: url("spirograph/fonts/dm-sans.ttf") format("truetype");
+        font-weight: 100 1000;
+        font-display: swap;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        border-top: 4px solid #d98a5e;
+        background: #f3f1e7;
+        color: #203a37;
+        font-family: "DM Sans", system-ui, sans-serif;
+      }
+      main { max-width: 42rem; margin: 0 auto; padding: clamp(2rem, 8vw, 5rem) 1.25rem; }
+      h1 { margin: 0 0 1.25rem; font-size: 2rem; letter-spacing: -.04em; }
+      ul { margin: 0; padding: 0; list-style: none; }
+      a {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 1.25rem;
+        border-radius: .5rem;
+        background: #193938;
+        color: #fffdf1;
+        font-size: 1.25rem;
+        font-weight: 650;
+        text-decoration: none;
+      }
+      a:hover { background: #284c46; text-decoration: underline; }
+      a:focus-visible { outline: 3px solid #ae512d; outline-offset: 4px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 id="menu-title">App menu</h1>
+      <nav aria-labelledby="menu-title">
+        <ul>
+          <li><a href="spirograph/"><img src="spirograph/mark.svg" width="48" height="48" alt="">Spirograph Studio</a></li>
+        </ul>
+      </nav>
+    </main>
+  </body>
+</html>

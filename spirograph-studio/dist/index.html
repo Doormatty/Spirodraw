@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#193938" />
+    <meta
+      name="description"
+      content="Draw layered Spirograph patterns with a classic set of gears and textured ballpoint ink."
+    />
+    <title>Spirograph Studio</title>
+    <link rel="icon" href="mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="studio.css" />
+    <script defer src="ballpoint.js"></script>
+    <script defer src="mechanism.js"></script>
+    <script defer src="studio.js"></script>
+  </head>
+  <body>
+    <main class="desk" aria-labelledby="desk-title">
+      <div class="board" id="board">
+        <canvas id="paper" role="img" aria-label="Spirograph drawing"></canvas>
+        <canvas id="ink" aria-hidden="true"></canvas><canvas id="overlay" aria-hidden="true"></canvas>
+        <canvas id="rulers" aria-hidden="true"></canvas>
+        <span class="cross tl"></span><span class="cross tr"></span><span class="cross bl"></span
+        ><span class="cross br"></span>
+      </div>
+      <header class="mast">
+        <div class="brand">
+          <img src="mark.svg" width="36" height="36" alt="" />
+          <h1 id="desk-title">Spirograph <em>Studio</em></h1>
+        </div>
+        <div class="tools" role="group" aria-label="Sheet tools">
+          <button type="button" id="new" class="tool-button" aria-label="New sheet" title="New sheet">
+            <i data-icon="plus"></i><span>New sheet</span>
+          </button>
+          <span class="tool-rule"></span>
+          <button class="icon-button" type="button" id="undo" aria-label="Undo" title="Undo (Ctrl/⌘ Z)">
+            <i data-icon="undo"></i></button
+          ><button
+            class="icon-button"
+            type="button"
+            id="redo"
+            aria-label="Redo"
+            title="Redo (Ctrl/⌘ Shift Z)"
+          >
+            <i data-icon="redo"></i></button
+          ><span class="tool-rule"></span
+          ><button
+            class="icon-button"
+            type="button"
+            id="clear"
+            aria-label="Clear sheet"
+            title="Clear sheet"
+          >
+            <i data-icon="trash"></i>
+          </button>
+          <span class="tool-rule"></span>
+          <button type="button" id="guide" class="tool-button" aria-label="Gear guide" title="Gear guide">
+            <i data-icon="book"></i><span>Gear guide</span>
+          </button>
+          <button
+            type="button"
+            id="export"
+            class="tool-button export-button"
+            aria-label="Export PNG"
+            title="Export PNG"
+          >
+            <i data-icon="download"></i><span>Export PNG</span>
+          </button>
+        </div>
+      </header>
+      <div class="workbench">
+        <details class="gear-dock" id="gear-dock" open>
+          <summary>
+            <i data-icon="gear"></i>Gear setup<i class="dock-chevron" data-icon="chevron"></i>
+          </summary>
+          <form id="controls" class="controls" aria-label="Drawing controls">
+            <fieldset class="gear-fields">
+              <legend class="sr-only">Gear setup</legend>
+              <div class="gear-pair">
+                <button type="button" class="gear-card" id="track" aria-haspopup="dialog">
+                  <span class="card-label">Fixed track</span
+                  ><canvas width="190" height="100" aria-hidden="true"></canvas
+                  ><span class="card-value"
+                    ><b id="track-value">Ring 96</b><i data-icon="chevron"></i
+                  ></span>
+                </button>
+                <button type="button" class="gear-card" id="wheel" aria-haspopup="dialog">
+                  <span class="card-label">Rolling wheel</span
+                  ><canvas width="190" height="100" aria-hidden="true"></canvas
+                  ><span class="card-value"
+                    ><b id="wheel-value">Wheel 50</b><i data-icon="chevron"></i
+                  ></span>
+                </button>
+              </div>
+              <fieldset class="track-mode segmented" id="mode">
+                <legend class="sr-only">Rolling position</legend>
+                <input type="radio" id="inside" name="mode" value="inside" checked /><label for="inside"
+                  >Inside</label
+                ><input type="radio" id="outside" name="mode" value="outside" /><label for="outside"
+                  >Outside</label
+                >
+              </fieldset>
+              <div class="field-line hole-label">
+                <label for="hole">Pen hole</label><output id="hole-value" for="hole"></output>
+              </div>
+              <input type="range" name="hole" id="hole" min="1" max="18" value="8" />
+              <div class="ends"><span>Outer edge</span><span>Center</span></div>
+            </fieldset>
+            <fieldset class="pen-fields">
+              <legend><i data-icon="pen"></i>Ballpoint pen</legend>
+              <div class="field-line">
+                <span id="ink-label">Ink color</span><span class="subtle" id="ink-name"></span>
+              </div>
+              <div id="inks" role="radiogroup" aria-labelledby="ink-label"></div>
+              <fieldset class="tip-fields">
+                <legend>Tip size</legend>
+                <div class="segmented tips" id="tips"></div>
+              </fieldset>
+            </fieldset>
+            <div class="draw-wrap">
+              <button type="submit" id="draw" class="draw">
+                <i data-icon="play"></i><span>Draw layer</span>
+              </button>
+            </div>
+          </form>
+        </details>
+        <div class="sheet-footer">
+          <span class="layer-count"><i data-icon="layers"></i><span id="layer-count"></span></span
+          ><label class="toggle"
+            ><input type="checkbox" id="gears" /><span class="switch"></span>Show gears</label
+          >
+          <div class="zoom">
+            <button type="button" class="icon-button" id="out" aria-label="Zoom out">
+              <i data-icon="minus"></i></button
+            ><button id="zoom" type="button" title="Reset zoom" aria-label="Reset zoom">100%</button
+            ><button type="button" class="icon-button" id="in" aria-label="Zoom in">
+              <i data-icon="plus"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <details class="library" id="library-dock" open>
+        <summary>
+          <i data-icon="library"></i>Pattern library<i class="dock-chevron" data-icon="chevron"></i>
+        </summary>
+        <div class="preset-grid" id="presets"></div>
+      </details>
+      <p id="announcement" class="sr-only" role="status"></p>
+    </main>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="dialog-head">
+        <h2 id="dialog-title"></h2>
+        <button type="button" id="close" aria-label="Close dialog" class="icon-button">
+          <i data-icon="close"></i>
+        </button>
+      </div>
+      <div id="dialog-content"></div>
+    </dialog>
+    <noscript>Enable JavaScript to use the drawing desk.</noscript>
+  </body>
+</html>

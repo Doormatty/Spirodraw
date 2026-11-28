@@ -1,0 +1,11 @@
+[Unit]
+Description=App menu
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 %h/Spiro/server.py --bind 0.0.0.0
+Restart=on-failure
+RestartSec=3s
+
+[Install]
+WantedBy=default.target
