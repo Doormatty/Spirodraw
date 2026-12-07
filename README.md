@@ -2,7 +2,11 @@
 
 Open [the drawing desk](spirograph-studio/dist/index.html) in a browser. All artwork, fonts, controls, and ink rendering are local.
 
-To serve the menu on your LAN, run `python3 server.py` from the repository root. Open `http://localhost:8002/` on the host or `http://<host>:8002/` from another device.
+On the LAN, [the app menu](https://hal.doormatt.home/) links to Spirograph Studio at `/spiro/`, BattleLLM at `/battlellm/`, and Cyr at `/cyr/`. NGINX serves the menu and studio files and forwards the other two paths to the local app services.
+
+Run `sudo bash deploy/hal/install.sh` on `hal` to publish updated menu or studio files, update the NGINX routes, or renew the server certificate when it has fewer than 30 days remaining. The installer exports the public CA certificate for client trust at `/var/lib/hal-apps/current/doormatt-root.cer`.
+
+To serve the standalone menu on your LAN, run `python3 server.py` from the repository root. Open `http://localhost:8002/` on the host or `http://<host>:8002/` from another device.
 
 To run the menu as a systemd user service, clone the repository into `~/Spiro` and run:
 

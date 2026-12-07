@@ -4,11 +4,11 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>App menu</title>
-    <link rel="icon" href="spirograph/mark.svg" type="image/svg+xml">
+    <link rel="icon" href="spiro/mark.svg" type="image/svg+xml">
     <style>
       @font-face {
         font-family: "DM Sans";
-        src: url("spirograph/fonts/dm-sans.ttf") format("truetype");
+        src: url("spiro/fonts/dm-sans.ttf") format("truetype");
         font-weight: 100 1000;
         font-display: swap;
       }
@@ -22,7 +22,7 @@
       }
       main { max-width: 42rem; margin: 0 auto; padding: clamp(2rem, 8vw, 5rem) 1.25rem; }
       h1 { margin: 0 0 1.25rem; font-size: 2rem; letter-spacing: -.04em; }
-      ul { margin: 0; padding: 0; list-style: none; }
+      ul { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
       a {
         display: flex;
         align-items: center;
@@ -44,9 +44,20 @@
       <h1 id="menu-title">App menu</h1>
       <nav aria-labelledby="menu-title">
         <ul>
-          <li><a href="spirograph/"><img src="spirograph/mark.svg" width="48" height="48" alt="">Spirograph Studio</a></li>
+          <li><a href="battlellm/" data-standalone-port="8000">BattleLLM</a></li>
+          <li><a href="cyr/" data-standalone-port="8001">Cyr</a></li>
+          <li><a href="spiro/"><img src="spiro/mark.svg" width="48" height="48" alt="">Spirograph Studio</a></li>
         </ul>
       </nav>
     </main>
+    <script>
+      if (location.port === "8002") {
+        for (const link of document.querySelectorAll("a[data-standalone-port]")) {
+          const target = new URL("/", location.href);
+          target.port = link.dataset.standalonePort;
+          link.href = target.href;
+        }
+      }
+    </script>
   </body>
 </html>
